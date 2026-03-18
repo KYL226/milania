@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07060a;
+  --foreground: #f6f2ff;
+  --muted: #b6afc6;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.10);
+  --gold: #d6b15e;
+  --violet: #7c3aed;
+  --neon: #a855f7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-gold: var(--gold);
+  --color-violet: var(--violet);
+  --color-neon: var(--neon);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+.bg-hero {
+  background:
+    radial-gradient(1200px 600px at 20% 10%, rgba(168, 85, 247, 0.22), transparent 55%),
+    radial-gradient(900px 500px at 85% 15%, rgba(214, 177, 94, 0.18), transparent 55%),
+    radial-gradient(900px 700px at 60% 90%, rgba(124, 58, 237, 0.14), transparent 55%),
+    linear-gradient(180deg, #04030a, #07060a 40%, #07060a);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+}
+
+.gold-text {
+  background: linear-gradient(90deg, #f1d18a, #d6b15e, #b7872d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ring-neon {
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, 0.22),
+    0 0 40px rgba(168, 85, 247, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
